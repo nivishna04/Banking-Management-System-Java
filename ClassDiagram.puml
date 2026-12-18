@@ -1,0 +1,40 @@
+@startuml
+interface BankOperations {
+  +deposit(amount: double): void
+  +withdraw(amount: double): boolean
+  +checkBalance(): double
+  +showTransactionHistory(): void
+}
+abstract class BankAccount {
+  -accountNumber: String
+  -accountHolder: String
+  -balance: double
+  -transactions: List<Transaction>
+  +deposit(amount: double): void
+  +withdraw(amount: double): boolean
+  +checkBalance(): double
+  +getAccountType(): String
+}
+class SavingsAccount {
+  -minimumBalance: double
+  +withdraw(amount: double): boolean
+  +getAccountType(): String
+}
+class CurrentAccount {
+  -overdraftLimit: double
+  +withdraw(amount: double): boolean
+  +getAccountType(): String
+}
+class Transaction {
+  -type: String
+  -amount: double
+  -balanceAfter: double
+  -dateTime: LocalDateTime
+}
+class BankingManagementSystem
+BankOperations <|.. BankAccount
+BankAccount <|-- SavingsAccount
+BankAccount <|-- CurrentAccount
+BankAccount "1" *-- "0..*" Transaction
+BankingManagementSystem ..> BankAccount
+@enduml

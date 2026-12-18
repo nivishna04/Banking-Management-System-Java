@@ -1,0 +1,1 @@
+ClassDiagram.puml is PlantUML source. Open it with a PlantUML VS Code extension or paste it into https://www.plantuml.com/plantuml/ to export PNG/SVG.
